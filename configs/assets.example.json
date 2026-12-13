@@ -1,0 +1,14 @@
+{
+  "data": "../assets/heico-focus",
+  "index": "../assets/index-2fps",
+  "Qwen3.6-27B": "../assets/Qwen3.6-27B",
+  "Qwen3.6-27B-adapter": "../assets/adapter-27b",
+  "Qwen3.5-9B": "../assets/Qwen3.5-9B",
+  "Qwen3.5-9B-adapter": "../assets/adapter-9b",
+  "judge": "../assets/Qwen3.5-4B",
+  "retrieval_python": "../.venv-retrieval/bin/python",
+  "surgvlp": "../assets/SurgVLP",
+  "peska": "../assets/weights/PeskaVLP.pth",
+  "hf_cache": "../assets/cache/huggingface",
+  "torch_cache": "../assets/cache/torch"
+}

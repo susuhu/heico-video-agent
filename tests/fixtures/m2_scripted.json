@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "synthetic": true,
+  "description": "Two acquisitions, a repeated presentation, one failed inspection, and a final call. No actual model runs.",
+  "request": {"question_id":"fixture", "video":"x.avi", "track":"segment", "question":"Fixture question", "start":10, "end":12.5},
+  "steps": [
+    {"tool":"retrieve", "count":2},
+    {"tool":"inspect", "ids":[0,4], "raw":"Fixture observation citing frame 0", "citations":[0], "metrics":{"input_tokens":20,"visual_tokens":10,"output_tokens":6,"elapsed_seconds":0.1}, "error":null},
+    {"tool":"retrieve", "count":2},
+    {"tool":"inspect", "ids":[0,4], "raw":null, "citations":[], "metrics":{}, "error":"Synthetic model failure"},
+    {"tool":"final", "ids":[0,2,4,5], "raw":"Fixture final answer", "citations":[], "metrics":{"input_tokens":40,"visual_tokens":20,"output_tokens":3,"elapsed_seconds":0.2}, "error":null}
+  ],
+  "expected": {"unique_frames":4,"presentations":8,"model_calls":3,"retrieval_calls":2,"stop_reason":"finished"}
+}

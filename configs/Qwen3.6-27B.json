@@ -1,0 +1,68 @@
+{
+  "model": "Qwen/Qwen3.6-27B",
+  "revision": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+  "weights": {
+    "model-00001-of-00015.safetensors": "5f21d4e349aef6c74bedef7b3835dc8c11a16dd5ce72f4437e2284f1e83736e9",
+    "model-00002-of-00015.safetensors": "03de44dc7e933025498d72f8d7ea32d5cde16eb7a85b35ff1fa49a737f4b2242",
+    "model-00003-of-00015.safetensors": "5c3a68304dabeaa5a0eb70a5e383d2b8134997ef6d5c1e8afdcd236091c847f2",
+    "model-00004-of-00015.safetensors": "ba8b0849cb4c4c97e674709bfe56a9c008d7563a68ac57120ceb2855a73a9944",
+    "model-00005-of-00015.safetensors": "a5abc1d5e9583409193e2cd58a671a4ed98467a6eaf883cd4377e3cc02021c22",
+    "model-00006-of-00015.safetensors": "160d914e2e4704a401a3eab9e9eec3380e5723a35981c9169bedfb82ea32e6d6",
+    "model-00007-of-00015.safetensors": "0bcd0ce28c7d2cc6f5ab2c21902cd032fec0cc5f29e0897e3bb0967add388e47",
+    "model-00008-of-00015.safetensors": "584a0ed8018d3b19ce8e533d08a460454650027901be6323b50b591da143dca6",
+    "model-00009-of-00015.safetensors": "e7e3e1a17a2673340eb6bba95c3c6f07b12e7746ee738dde56551cbde27656f5",
+    "model-00010-of-00015.safetensors": "e8934789f4742c11da88f937da84bdbb8764c8a7f7ebe9e7b056bcbd41b14285",
+    "model-00011-of-00015.safetensors": "44e8fe06d2d609bf20b16b1d2f42348ca2dc99179721f76035ff50db678f9a8a",
+    "model-00012-of-00015.safetensors": "33c5d7d18e1b3f661334dff736fc7d00561f1f1bb9d2970c669b40d2e582974e",
+    "model-00013-of-00015.safetensors": "68db2ebb03231238c2a114f3642df967a970a1d96b029adc427838cb5cf7f27a",
+    "model-00014-of-00015.safetensors": "26c114fb6d5d4131ab227552d489d7a97c8c958a9ed94f6d3d1584f6cfe4b9fb",
+    "model-00015-of-00015.safetensors": "b84b5b1315e865c9a19a444045d422a73e3e2e31ce3766797cffd3507c68c9c9"
+  },
+  "budget": {
+    "packets": 3,
+    "attempts_per_packet": 4,
+    "calls": 8,
+    "unique": 64,
+    "presentations": 208,
+    "initial": 64,
+    "follow_up": 32,
+    "comparisons": 8,
+    "input_tokens": 55296,
+    "output_tokens": 3328,
+    "seconds": 720,
+    "control_seconds": 120,
+    "final_seconds": 180
+  },
+  "prompt_profile": "m5-temporal-grammar-v1",
+  "seed": 2026,
+  "decoding": "greedy",
+  "thinking": false,
+  "final_tokens": 512,
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "5.25.1",
+    "peft": "0.21.2",
+    "decord": "0.6.0",
+    "xgrammar": "0.2.8"
+  },
+  "annotations": {
+    "segment": "da7891b52269d27b89e21237efdaea7f51b3ee3ad0f82573eebdf6fbbf6985e9",
+    "procedure": "ee1bece493c6feab9319168394d9fd647bad4bddf6ffbe17451373f3d3fc3383"
+  },
+  "indexes": {
+    "0020 - Heico - Sigma - 1.avi": "c75e47c5cc791209e983e2bba50f302da07227e376f4514344824f51e6585344",
+    "0021 - Heico - Sigma - 2.avi": "c76ebc7468f81eaab57dffb7f3dcee98d6dcffd3c71d54eb5b94cdc672ac7fe6",
+    "0022 - Heico - Sigma - 3.avi": "eae985a51fc5b9373dc779a8319d27434bba5d59c7b2f35ccab8b1c76ef08afa",
+    "0023 - Heico - Sigma - 4.avi": "cd46bd4ad0383490ee64d941d83d777f4009a19cd1aa13d7f97c6af826bdddb4",
+    "0024 - Heico - Sigma - 5.avi": "412b4beb0aa845f802746383c606322fa02a52ddfda76d2bb60cb1d794b7a218",
+    "0025 - Heico - Sigma - 6.avi": "219084e54f602497d0fd67e7fe4c8dedf0ea82a407615a52c3c728ce56eac724",
+    "0026 - Heico - Sigma - 7.avi": "76811dca775467fe84be171092f2c6a40f5ef4bdd90a7554f4341a45b03c7cb3",
+    "0027 - Heico - Sigma - 8.avi": "4ba16cd4c6ba51aa3a5e77e17f513dd90e52a08b9ae2776dce57eccb4ae2378e",
+    "0028 - Heico - Sigma - 9.avi": "853449c9ee11108730f446d7b082b3c79784306fb7589285577f0e1fa9d965f4",
+    "0029 - Heico - Sigma - 10.avi": "d91b7c11c0e73bdf8f0358718cb0f4d0d6a2daa32a44b482712f2d97f87bb399"
+  },
+  "adapter_sha256": "cdf60af2014239f5692d7c2d12ebfa80a7e763e734af04414acd26ed9bd878a4",
+  "source_revision": "e782cfb28ac3c1ae130677b749b7d8f81abc10a4",
+  "source_manifest_sha256": "34e9655f1da51d2846642b420ecdbfa0b78f787aaa281b81ddff446ebcdff24f",
+  "source_diff_sha256": "2db86d655a29a0df904297efc4de24b0fabedc89f78df0e25c75b5bd2ee0ae7f"
+}

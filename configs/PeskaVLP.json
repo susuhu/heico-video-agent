@@ -1,0 +1,23 @@
+{
+  "model_type": "PeskaVLP",
+  "checkpoint_sha256": "d394be976dde11f7cf6014b903a29980099a802e7be8530906b07704c42149c8",
+  "config_sha256": "df77bd2a01effe5a7752d43e5564d1894eee0774764e5b9e33f6a8ae76c42251",
+  "surgvlp_source_sha256": "940274519ab0141d76d99e8443fb4d10d275a003643ca3800092f12668c36368",
+  "preprocessing": [
+    "Resize(size=(360, 640), interpolation=bilinear, max_size=None, antialias=True)",
+    "CenterCrop(size=(224, 224))",
+    "surgvlp.surgvlp._convert_image_to_rgb",
+    "ToTensor()",
+    "Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])"
+  ],
+  "text_max_length": 77,
+  "tokenizer_sha256": "75b241c569f5250f63023a57604255bc5aef75f70e8d4297cbe26f20ceebf806",
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu",
+    "transformers": "4.30.2",
+    "numpy": "1.26.4",
+    "decord": "0.6.0"
+  },
+  "surgvlp_revision": "85e858998eec47614614b89f6af1363e0ad3f47b"
+}

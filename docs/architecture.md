@@ -1,0 +1,20 @@
+# Follow a question through M5
+
+A request contains six fields: question ID, video filename, track, original question, and the start and end of the legal window in absolute video seconds. The request exporter reads only the corresponding Parquet columns. Every trajectory constructs a new evidence store and empty history. A frame ID is an index into the original video. The native presentation timestamp identifies when the image was shown. [Request contract](../vlm_reasoning/agent_tools.py) · [Portable runner](../handoff/run.py)
+
+| Step | What happens | Where to follow it |
+| --- | --- | --- |
+| Plan | Text-only Qwen sees the question, time window, native frame rate, tool descriptions and quota. It proposes the first retrieval actions. | [M5 prompts](../vlm_reasoning/m5_prompts.py) |
+| Retrieve | Python validates the action, time bounds and budget. The CPU worker can look up the frame displayed at one instant, spread frames uniformly, rank a 2-fps grid with PeskaVLP/AKS, or inspect consecutive native frames around an anchor. Receipts record proposed actions, admitted IDs and failed or repeated lookups. | [Tool dispatch](../vlm_reasoning/adaptive_tools.py) · [Ranking and indexing](../vlm_reasoning/retrieval.py) |
+| Observe | Qwen sees the current packet of frames and the question. Its prose records visual observations, a provisional answer, uncertainty and missing evidence. Prior notes are fallible. A retrieved frame can be absent from the packet displayed to the observer. | [Role prompts](../vlm_reasoning/m5_prompts.py) · [Image preparation](../vlm_reasoning/agent_qwen.py) |
+| Select | A text-only selector receives the question, packet history, raw observer reports, lookup receipts and remaining budget. It can request another search or finish. The controller validates that choice, can request a correction and reserves capacity for final QA. | [M5Trajectory and ProvisionalTrajectory](../vlm_reasoning/adaptive_controller.py) |
+| Answer | The final Qwen call sees the question adapted for seconds and chronological acquired frames. Prior observer prose is excluded from that call. For a temporal answer the final grammar constrains numeric seconds or a list. Python formats event times or elapsed durations into benchmark clocks. | [Temporal routing and serializer](../vlm_reasoning/agent_time.py) · [Model inputs and decoding](../vlm_reasoning/agent_qwen.py) |
+| Verify | Each event records the request, controller state and tool or model interaction. The independent verifier checks the prepared inputs, calls, receipts, final answer and prediction linkage. | [Trace verifier](../analysis/adaptive_verify.py) · [Trace viewer](../vlm_reasoning/dashboard.py) |
+
+In the CPU walkthrough, frame 4 at 11 seconds leaves the question unresolved. The selector requests a point lookup at 13 seconds. The second packet includes frame 12. After FINISH the scripted model emits `13`, and the production serializer writes `00:00:13`. Compare the observer text in `select_start` with the frames and question in `final_start`. The walkthrough demonstrates control flow and serialization. Its scripted timings and token counts have no experimental interpretation.
+
+## Bounds and time
+
+Both reference profiles allow at most three packets, eight Qwen calls, 208 cumulative image presentations and 512 final tokens. The distinct-frame ceilings are 64 for 27B and 96 for 9B. The first packet permits up to 64 frames and later packets up to 32. Repeated views count again toward presentations. Model calls, input and visual tokens, decoded frames, peak memory and elapsed time are separate quantities. See the complete [27B](../configs/Qwen3.6-27B.json) and [9B](../configs/Qwen3.5-9B.json) configurations.
+
+For a point lookup, select the frame whose native presentation interval contains the instant. For an interval, admit native frame starts inside the inclusive endpoints. Use the video clock throughout. Decoded timestamps must agree with retrieval within one microsecond. The one-shot baselines present rounded clock labels. M5 uses seconds internally. The dashboard and trace preserve the evidence needed to inspect this difference.

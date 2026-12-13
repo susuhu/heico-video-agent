@@ -1,0 +1,13 @@
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.25.1
+accelerate==1.16.0
+pillow==13.0.0
+decord==0.6.0
+peft==0.21.2
+xgrammar==0.2.8
+numpy==2.5.5
+jsonschema==4.26.0
+pyarrow==26.0.1
+pandas==3.1.2
+orena-focus==0.4.0
